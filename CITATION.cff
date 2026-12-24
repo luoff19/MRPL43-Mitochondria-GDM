@@ -11,6 +11,11 @@ version: 1.0.0
 date-released: 2026-12-24
 license: GPL-3.0-only
 repository-code: "https://github.com/luoff19/MRPL43-Mitochondria-GDM"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25589286"
+  - type: doi
+    value: "10.5281/zenodo.25589285"
 keywords:
   - gestational diabetes mellitus
   - MRPL43
