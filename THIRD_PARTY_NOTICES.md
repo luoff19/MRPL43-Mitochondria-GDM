@@ -16,6 +16,6 @@ This project calls or depends on third-party software and public resources:
 These components retain their original licenses and terms of use. They are not
 relicensed by this project.
 
-`code/08_virtual_perturbation/scTenifoldOE.R` adapts the public scTenifoldNet
+`code/10_virtual_overexpression/scTenifoldOE.R` adapts the public scTenifoldNet
 and scTenifoldKnk workflow for virtual overexpression. Users should retain the
 upstream notices and comply with the corresponding upstream licenses.
