@@ -2,7 +2,7 @@
 
 # Independent-outcome validation of the MRPL43 expression-GDM association.
 # Usage:
-#   Rscript 05_mr_validation.R [exposure_file] [outcome_file]
+#   Rscript mr_validation.R [exposure_file] [outcome_file]
 
 #==================== 1. Load packages ====================
 if (!requireNamespace("TwoSampleMR", quietly = TRUE)) {
