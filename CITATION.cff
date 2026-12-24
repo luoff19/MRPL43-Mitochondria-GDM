@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the versioned software release."
+title: "Causal association of mitochondrial MRPL43 with gestational diabetes mellitus: insights from genetic evidence and in silico gene perturbation"
+type: software
+authors:
+  - family-names: "Luo"
+    given-names: "Fengfu"
+  - family-names: "He"
+    given-names: "Dong"
+version: 1.0.0
+date-released: 2026-12-24
+license: GPL-3.0-only
+repository-code: "https://github.com/luoff19/MRPL43-Mitochondria-GDM"
+keywords:
+  - gestational diabetes mellitus
+  - MRPL43
+  - mitochondria
+  - Mendelian randomization
+  - summary-data-based Mendelian randomization
+  - colocalization
+  - single-cell RNA sequencing
+  - virtual gene perturbation
