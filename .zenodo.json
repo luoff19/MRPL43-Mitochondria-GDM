@@ -1,0 +1,30 @@
+{
+  "title": "Causal association of mitochondrial MRPL43 with gestational diabetes mellitus: insights from genetic evidence and in silico gene perturbation",
+  "description": "<p>Reproducible analysis code for the genetic, transcriptomic, and in silico perturbation analyses of mitochondrial MRPL43 in gestational diabetes mellitus.</p><p>The repository includes workflows for SMR and HEIDI analysis, colocalization, forward and reverse two-sample Mendelian randomization, independent-outcome Mendelian randomization validation, PheWAS visualization, single-cell RNA-sequencing annotation, CellChat analysis, AUCell scoring, virtual MRPL43 knockout and overexpression, and GO/KEGG enrichment. Source data are obtained from FinnGen R12, IEU OpenGWAS, GWAS Catalog, GEO GSE212309, MitoCarta3.0, and the AstraZeneca PheWAS Portal; raw datasets are not redistributed.</p>",
+  "creators": [
+    {
+      "name": "Luo, Fengfu"
+    },
+    {
+      "name": "He, Dong"
+    }
+  ],
+  "keywords": [
+    "gestational diabetes mellitus",
+    "MRPL43",
+    "mitochondria",
+    "Mendelian randomization",
+    "summary-data-based Mendelian randomization",
+    "colocalization",
+    "single-cell RNA sequencing",
+    "virtual gene perturbation",
+    "CellChat",
+    "AUCell"
+  ],
+  "license": "GPL-3.0-only",
+  "upload_type": "software",
+  "access_right": "restricted",
+  "language": "eng",
+  "version": "1.0.0",
+  "publication_date": "2026-12-24"
+}
