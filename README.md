@@ -188,8 +188,10 @@ The same check runs in the GitHub Actions workflow under `.github/workflows/`.
 
 ## Citation
 
-Citation metadata are provided in [`CITATION.cff`](CITATION.cff). A persistent
-archive DOI will be added after the authors approve public release.
+Citation metadata are provided in [`CITATION.cff`](CITATION.cff). The archived
+version DOI is [10.5281/zenodo.25589286](https://doi.org/10.5281/zenodo.25589286).
+The concept DOI for all versions is
+[10.5281/zenodo.25589285](https://doi.org/10.5281/zenodo.25589285).
 
 ## License
 
