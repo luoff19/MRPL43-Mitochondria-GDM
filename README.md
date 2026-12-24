@@ -15,12 +15,14 @@ Portal exports.
 | --- | --- |
 | `code/01_smr/` | FinnGen R12 formatting, SMR/HEIDI, filtering, and genome-wide plots |
 | `code/02_colocalization/` | eQTL-GDM colocalization with `coloc` |
-| `code/03_two_sample_mr/` | Instrument extraction, forward and reverse MR, validation MR, and forest plot |
-| `code/04_phewas/` | Visualization of MRPL43 PheWAS Portal exports |
-| `code/05_cell_annotation/` | GSE212309 quality control, clustering, Harmony, and SingleR annotation |
-| `code/06_cellchat/` | CellChat comparison between GDM and control samples |
-| `code/07_aucell/` | MitoCarta3.0 AUCell scoring and group comparisons |
-| `code/08_virtual_perturbation/` | MRPL43 virtual knockout, virtual overexpression, and GO/KEGG enrichment |
+| `code/03_two_sample_mr/` | Instrument extraction, forward and reverse MR, and forest plot |
+| `code/04_mr_validation/` | Independent-outcome MR validation with GCST90841457 |
+| `code/05_phewas/` | Visualization of MRPL43 PheWAS Portal exports |
+| `code/06_cell_annotation/` | GSE212309 quality control, clustering, Harmony, and SingleR annotation |
+| `code/07_cellchat/` | CellChat comparison between GDM and control samples |
+| `code/08_aucell/` | MitoCarta3.0 AUCell scoring and group comparisons |
+| `code/09_virtual_knockout/` | MRPL43 virtual knockout and GO/KEGG enrichment |
+| `code/10_virtual_overexpression/` | MRPL43 virtual overexpression |
 | `data/manifests/` | Public FinnGen manifest used to retrieve sample sizes |
 | `docs/` | Data sources, expected files, and software versions |
 | `environment/` | R dependency installation script |
@@ -89,7 +91,7 @@ Rscript colocalization.R
 
 The working directory must contain the cis-eQTL VCF files as `<dataset-id>.vcf.gz`.
 
-### 3. Two-sample MR and validation
+### 3. Two-sample MR
 
 ```bash
 cd code/03_two_sample_mr
@@ -101,49 +103,70 @@ Rscript 03_plot_forest.R
 PLINK_BIN=/path/to/plink \
 LD_REF_BFILE=/path/to/1000G_EUR \
 Rscript 04_reverse_mr.R
-
-# Independent-outcome validation with GCST90841457
-MR_VALIDATION_OUTCOME=/path/to/GCST90841457.h.tsv.gz \
-Rscript 05_mr_validation.R
 ```
 
-### 4. PheWAS
+### 4. Independent-outcome MR validation
 
 ```bash
-cd code/04_phewas
+cd code/04_mr_validation
+MR_VALIDATION_EXPOSURE=../03_two_sample_mr/exposure.F10.csv \
+MR_VALIDATION_OUTCOME=/path/to/GCST90841457.h.tsv.gz \
+Rscript mr_validation.R
+```
+
+### 5. PheWAS
+
+```bash
+cd code/05_phewas
 Rscript plot_phewas.R
 ```
 
 The directory must contain the ASTRAZENECA PheWAS Portal binary and continuous
 exports matching the patterns listed in `docs/data_sources.md`.
 
-### 5. Single-cell annotation and downstream analyses
+### 6. Single-cell annotation
 
 ```bash
 export SCRNA_DATA_DIR=/path/to/GSE212309/10x_samples
-cd code/05_cell_annotation
+cd code/06_cell_annotation
 Rscript cell_annotation.R
 ```
 
 The output `seurat_obj.rds` contains the `batch`, `group`, and `SingleR_labels`
 metadata fields used by the downstream modules.
 
-```bash
-cd ../06_cellchat
-SEURAT_OBJECT=../05_cell_annotation/seurat_obj.rds \
-Rscript cellchat_analysis.R
+### 7. CellChat
 
-cd ../07_aucell
-SEURAT_OBJECT=../05_cell_annotation/seurat_obj.rds \
+```bash
+cd ../07_cellchat
+SEURAT_OBJECT=../06_cell_annotation/seurat_obj.rds \
+Rscript cellchat_analysis.R
+```
+
+### 8. AUCell
+
+```bash
+cd ../08_aucell
+SEURAT_OBJECT=../06_cell_annotation/seurat_obj.rds \
 MITO_GENE_SET=/path/to/Mito-RGs.csv \
 Rscript aucell_scoring.R
+```
 
-cd ../08_virtual_perturbation
-SEURAT_OBJECT=../05_cell_annotation/seurat_obj.rds \
-Rscript 01_virtual_knockout.R
-SEURAT_OBJECT=../05_cell_annotation/seurat_obj.rds \
-Rscript 02_virtual_overexpression.R
-Rscript 03_enrichment_analysis.R
+### 9. Virtual knockout and enrichment
+
+```bash
+cd ../09_virtual_knockout
+SEURAT_OBJECT=../06_cell_annotation/seurat_obj.rds \
+Rscript virtual_knockout.R
+Rscript enrichment_analysis.R
+```
+
+### 10. Virtual overexpression
+
+```bash
+cd ../10_virtual_overexpression
+SEURAT_OBJECT=../06_cell_annotation/seurat_obj.rds \
+Rscript virtual_overexpression.R
 ```
 
 ## Outputs
